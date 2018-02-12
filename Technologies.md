@@ -11,5 +11,7 @@ For the Database for this application we have decided to use [SQL Server 2016 Ex
 ## Media Player
 ***
 For the media player we have decided to use UWP's built in [media player](https://docs.microsoft.com/en-us/windows/uwp/design/controls-and-patterns/media-playback) based of windows media player we chose this due to it already being a usable feature of UWP and will provide simple implementation in our us. 
-
+## RSS feed
+***
+The podcasts will be retrieved via RSS Url which contains the audio file and podcast meta data.This data which will be used to organize the podcasts within the application.These url's will be saved in the database and checked on application launch to update the podcast episode list.
 
