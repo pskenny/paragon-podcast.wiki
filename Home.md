@@ -6,8 +6,6 @@ It is being built as a third year Software Development project in [GMIT](http://
 
 ## References
 
-***
-
- 
-
-
+- [SQLite Documentation](https://sqlite.org/docs.html)
+- [Podcast on How to Create MP3 and RSS / XML feed](http://www.podcast411.com/howto_1.html) for RSS reference
+- [Microsoft XML parsing docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/parsing-xml)
