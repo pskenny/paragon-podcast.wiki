@@ -8,7 +8,9 @@
 ***
 
 ## Field information
-Channels table
+
+**Channels table**
+
 * title - title information
 * description - detailed description of podcast
 * link - link to main podcast website
@@ -27,7 +29,8 @@ Channels table
 * itunes_image - podcast image
 * itunes_category - podcast category
 
-Episodes table
+**Episodes table**
+
 * id - primary key
 * channel_id - foreign key referencing podcast channel
 * title - title information
