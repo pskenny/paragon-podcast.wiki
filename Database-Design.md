@@ -1,7 +1,7 @@
 ![Database design](https://github.com/pskenny/pargon-podcast/blob/master/Resources/Database%20design.png)
 # Database Design
 ***
-[Microsoft SQL Server Express](https://www.microsoft.com/en-ie/sql-server/sql-server-editions-express) is a relational database management system being used for this project. All information is held locally. Two tables will be used, one for channel information and another for podcast episode information.
+[SQLite](https://sqlite.org/index.html) is a relational embedded database management system being used for this project. All information is held locally. Two tables will be used, one for channel information and another for podcast episode information.
 
 ![Database design](https://github.com/pskenny/pargon-podcast/blob/master/Resources/Database%20Diagram.svg)
 
