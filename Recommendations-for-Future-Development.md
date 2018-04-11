@@ -1,7 +1,6 @@
 ![future development](https://github.com/pskenny/pargon-podcast/blob/master/Resources/Future%20Development.png)
 # Recommendations for Future Development
 ***
-
 Paragon Podcast lacks a number of features common in podcast players, future development could include:
 
 - Podcast image support
