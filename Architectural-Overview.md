@@ -3,8 +3,8 @@
 ***
 
 This application will act as a manager and player for the users podcast library.  
-* It will allow the user to download or stream the podcasts via a RSS feed.
-* It will allow the user to store and categorize their podcasts. information on these podcasts will be stored in a local database.
+* It will allow the user to stream the podcasts via a RSS feed.
+* It will allow the user to store and their podcasts. information on these podcasts will be stored in a local database.
 
 ## Main Components
 
