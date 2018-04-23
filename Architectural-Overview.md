@@ -10,23 +10,21 @@ This application will act as a manager and player for the users podcast library.
 
 ### User Interface
 
-* a list of the users podcasts which can be organised by custom categories and favorites
+* a list of the users podcasts
+* a list of episodes for each podcast
 * an option to add a new podcast via RSS URL
-* an option to search for new podcasts through the application
 * a media player that will play the podcasts. (play,pause,next,previous buttons etc..)
 
 ### Database
 
 * the database will be local to the users machine.
-* the database will store RSS URLs for the users podcasts and where they are stored on the local machine if downloaded.
-* the database will store episode information such as which episodes the user has watched
-* the database will store information about each podcast such as genre
+* the database will store RSS Metadata
 * for more information on the database see the [Database](https://github.com/pskenny/pargon-podcast/wiki/Database-Design) section of this wiki 
 
 ### Media Player
 
-* will allow the user to play podcasts from the local machine or stream them from the RSS feeds stored in the local database
-*Play button, pause button, back and forward episode, save current position button.
+* will allow the user to stream podcasts from the RSS feeds stored in the local database
+* Play button, pause button, change play back speed buttons.
 
 ## Technology Stack
 
