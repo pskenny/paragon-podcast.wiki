@@ -6,7 +6,8 @@
 ***
 
 ### XAML Code (Key Snippets)
-Xaml Code for the media player sets its x:name to player so we can access it through c# code we set auto play to false so the episodes don't start playing as soon as they are clicked. in the transport controls we have disabled components we do not need.
+XAML code for the media player sets its x:name to player so it can access it through C# code we set auto play to false so the episodes don't start playing as soon as they are clicked. In the transport controls we have disabled components we do not need.
+
 ``` xaml
 <!--Meida player-->
         <Grid x:Name="mediagrid" Grid.Column="3" Grid.ColumnSpan="2" Grid.Row="3"  Background="#FCC3C3C3">
@@ -21,7 +22,9 @@ Xaml Code for the media player sets its x:name to player so we can access it thr
             </MediaPlayerElement>
         </Grid>
 ```
-Xaml Code for the channel list this uses a list view with an x:name of LVchannelList so it can be accessed through the c# code the list view using data binding is bound to the channel class and takes the title of the channels as its names for each item in the list view there is also a delete button for each item in the list view that when clicked will remove the item from the list.
+
+XAML code for the channel list this uses a list view with an x:name of LVchannelList so it can be accessed through the C# code the list view using data binding is bound to the channel class and takes the title of the channels as its names for each item in the list view there is also a delete button for each item in the list view that when clicked will remove the item from the list.
+
 ``` xaml
 <!--chanel list pannel-->
         <Grid x:Name="FirstGrid" Grid.Column="1" Grid.Row="1" Grid.RowSpan="1" Background="#FF474747">
@@ -52,7 +55,9 @@ Xaml Code for the channel list this uses a list view with an x:name of LVchannel
             </ListView>
         </Grid>
 ```
-add new podcast button x:name add podcast so it can be accessed via c# code creates a flyout when clicked this flyout has a text box for the user to enter a podcast url and a confirm or cancel button.
+
+Add new podcast button x:name add podcast so it can be accessed via C# code creates a flyout when clicked this flyout has a text box for the user to enter a podcast URL and a confirm or cancel button.
+
 ```xaml
 <Button x:Name="addPodcast" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Padding="10" MinWidth="200" Content="+" FontSize="40" HorizontalAlignment="Center">
             <Button.Flyout>
@@ -76,8 +81,11 @@ add new podcast button x:name add podcast so it can be accessed via c# code crea
             </Button.Flyout>
         </Button>
 ```
+
 ### C# Code
-Main setup section of c# code creates the observableCollection channelList of type Channel this list will store all channel objects for the program. in the MainPage() c# uwp default setup happens in this.initializeComponents() we then set the itemsource of our xaml channel list to this channel list observable collection
+
+Main setup section of C# code creates the ObservableCollection channelList of type Channel this list will store all channel objects for the program. in the MainPage() C# UWP default setup happens in this.initializeComponents() we then set the itemsource of our XAML Channel list to this Channel list observable collection
+
 ```c#
 ObservableCollection<Channel> channelList = new ObservableCollection<Channel>();
         public MainPage()
@@ -86,7 +94,9 @@ ObservableCollection<Channel> channelList = new ObservableCollection<Channel>();
             LVchannelList.ItemsSource = channelList;
         }
 ```
-LoadAudio function takes in a string and creates a new uri from this string it then sets the media players source to this path
+
+LoadAudio function takes in a string and creates a new URI from this string it then sets the media players source to this path
+
 ```c#
 private void LoadAudio(string path)
         {
@@ -96,7 +106,9 @@ private void LoadAudio(string path)
             player.Source = MediaSource.CreateFromUri(pathUri);
         }
 ```
-when an items for the xaml channel list is click we change the item source for the episode list to that channels episode list.
+
+When an items for the XAML channel list is click we change the item source for the episode list to that channels episode list.
+
 ```c#
 private void LVchannelList_ItemClick(object sender, ItemClickEventArgs e)
         {
@@ -106,7 +118,9 @@ private void LVchannelList_ItemClick(object sender, ItemClickEventArgs e)
 
         }
 ```
-when an item from the episode list is clicked the episodes enclosure url is sent to the load audio function to load the audio into the media player.
+
+When an item from the episode list is clicked the episodes enclosure URL is sent to the load audio function to load the audio into the media player.
+
 ```c#
 private void LVepisodeList_ItemClick(object sender, ItemClickEventArgs e)
         {
@@ -115,7 +129,9 @@ private void LVepisodeList_ItemClick(object sender, ItemClickEventArgs e)
             LoadAudio(temp.EnclosureUrl);
         }
 ```
-c# code the changes the media players playback speed when the xaml playback speed buttons are clicked
+
+C# code the changes the media players playback speed when the XAML playback speed buttons are clicked.
+
 ```c#
  // Buttons that change the media player playback speed
         private void PlaybackRate1_Click(object sender, RoutedEventArgs e)
@@ -133,7 +149,9 @@ c# code the changes the media players playback speed when the xaml playback spee
             player.MediaPlayer.PlaybackSession.PlaybackRate = 2;
         }
 ```
-when the user has entered a new channel url and clicks confirm that url is stored in a string and sent to the get Channel function in the XmlHandler this returns a channel which is then added to the channel list and the Db and when if the cancel button is clicked the flyout is closed.
+
+When the user has entered a new channel URL and clicks confirm that URL is stored in a string and sent to the get Channel function in the XmlHandler this returns a channel which is then added to the channel list and the database and when if the cancel button is clicked the flyout is closed.
+
 ```c#
 private void Confirm_Click(object sender, RoutedEventArgs e)
         {
@@ -151,7 +169,9 @@ private void Cancel_Click(object sender, RoutedEventArgs e)
             addFlyout.Hide();
         }
 ```
-this is the c# code that is run when the xaml delete button is clicked we get the sender.tag as a string this is the title of the channel we then return the channel from channel list with this title and remove it from the channel list and the db
+
+This is the C# code that is run when the XAML delete button is clicked we get the sender.tag as a string this is the title of the channel we then return the channel from channel list with this title and remove it from the channel list and the database.
+
 ```c#
 private void deleteButton_Click(object sender, RoutedEventArgs e)
         {
@@ -186,8 +206,11 @@ When a link is submitted to the [MainPage XAML](https://github.com/pskenny/parag
 XML parsing is done using the standard library. XML attributes are [selected](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/Paragon%20Podcast/XmlHandler.cs#L33), if available, and added to the object being created. If they're not available a black string is passed. This is repeated for all RSS attributes and finally the Channel object is returned.
 
 ## Installation & Configuration Guide
+
 ***
+
 ### Installation
+
 1. Clone the Repository to a local directory
 2. Download Visual Studio 2017
 3. Open Visual Studio solution from repository (.sln file)
@@ -195,14 +218,17 @@ XML parsing is done using the standard library. XML attributes are [selected](ht
 5. Solution is now ready to be run.
 
 ## Configuration
-1. you can run the solution in debug mode witch will display test podcast channels.
-2. you can run the solution in release mode witch will be a clean slate.
 
-you will find these controls on the main toolbar in visual studio
+1. You can run the solution in debug mode witch will display test podcast channels.
+2. You can run the solution in release mode witch will be a clean slate.
+
+You will find these controls on the main toolbar in Visual Studio
 
 ## User Guide
+
 ***
-When The Program is opened you will have Empty Channel and Episode lists to add a new podcast to the program. Click on the large + button this will prompt you with a text box to enter your podcasts Url. Click confirm and the podcast will be added to your channels list. Click on this channel it will load all of the episodes for this channel to the episode list. Click on which episode you wish to listen to. Click Witch episode you wish to listen to the episodes audio file will be loaded into the media player you can then click play. Above the media play are 3 play back speed controls 1x being the default speed and also having options for 1.5x and 2x speed. If you wish to delete a podcast from your channel list you will find a delete button on the right hand side of the podcast. 
+
+When The Program is opened you will have Empty Channel and Episode lists to add a new podcast to the program. Click on the large + button this will prompt you with a text box to enter your podcasts URL. Click confirm and the podcast will be added to your channels list. Click on this channel it will load all of the episodes for this channel to the episode list. Click on which episode you wish to listen to. Click Witch episode you wish to listen to the episodes audio file will be loaded into the media player you can then click play. Above the media play are 3 play back speed controls 1x being the default speed and also having options for 1.5x and 2x speed. If you wish to delete a podcast from your channel list you will find a delete button on the right hand side of the podcast. 
 
 
 
