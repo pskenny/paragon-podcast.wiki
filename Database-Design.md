@@ -20,14 +20,6 @@
 * pubDate - date when podcast RSS was published, see [here](http://www.faqs.org/rfcs/rfc822.html) for formatting 
 * docs -  URL that points to documentation for RSS
 * webMaster -  email for technical questions
-* itunes_author - author information
-* itunes_subtitle - description of podcast show
-* itunes_summary - description of podcast show
-* itunes_owner_name - owner information
-* itunes_owner_email - owner email address
-* itunes_explicit - Whether podcast episode has explicit content e.g Yes/No
-* itunes_image - podcast image
-* itunes_category - podcast category
 
 **Episodes table**
 
@@ -42,9 +34,4 @@
 * enclosure_type - audio file type e.g audio/mpeg
 * category - podcast category
 * pubDate - date when podcast RSS was published, see [here](http://www.faqs.org/rfcs/rfc822.html) for formatting 
-* itunes_author - Author information
-* itunes_explicit - Whether podcast episode has explicit content e.g Yes/No
-* itunes_subtitle - description of podcast show
-* itunes_summary - description of podcast show
-* itunes_duration - length of podcast episode in HH:MM:SS formatting
 * keywords - keywords associated with podcast content
