@@ -169,6 +169,21 @@ private void deleteButton_Click(object sender, RoutedEventArgs e)
         }
 ```
 
+## Database
+
+Upon app initialisation the DbAccess class checks if database tables are created and if not creates them ([see DbAccess init method](https://github.com/pskenny/paragon-podcast/blob/master/AccessLibrary/DbAccess.cs#L51) and [App class](https://github.com/pskenny/paragon-podcast/blob/master/Paragon%20Podcast/App.xaml.cs#L36)).
+
+On the initialisation of the MainPage tries to load channels from the database and set them as the source for the channel list with the [GetChannels method](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/AccessLibrary/DbAccess.cs#L138).
+
+The XAML code invokes a Channel object pass to DbAccess method [AddChannel](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/AccessLibrary/DbAccess.cs#L68) to add the object data to the database, taking out parameters and adding them to the parameters of the SQLite statement. After adding the channel, it goes through the same steps [iterating](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/AccessLibrary/DbAccess.cs#L89) over the episodes in the channel and using the [AddEpisode](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/AccessLibrary/DbAccess.cs#L98) method to add the episode to the database.
+
+XAML code also invokes the removal of a channel, passing a Channel object ID using the [DeleteChannel](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/AccessLibrary/DbAccess.cs#L118) method. It executes a SQLite statement to remove all entries of channels and episodes with the ID given.
+
+## XML Parsing
+
+When a link is submitted to the [MainPage XAML](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/Paragon%20Podcast/MainPage.xaml.cs#L123) it's immediately passed through the XML parser and a Channel object is retrieved if possible. This object is then passed to the DbAccess class to add it to the database.
+
+XML parsing is done using the standard library. XML attributes are [selected](https://github.com/pskenny/paragon-podcast/blob/c42eb8a0e75eb145da9b6f653176b0808e720193/Paragon%20Podcast/XmlHandler.cs#L33), if available, and added to the object being created. If they're not available a black string is passed. This is repeated for all RSS attributes and finally the Channel object is returned.
 
 ## Installation & Configuration Guide
 ***
